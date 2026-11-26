@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Hero Section</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #0b0f19; color: #fff; overflow-x: hidden; min-height: 100vh; }
+        #canvas-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: auto; }
+        .hero { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 20px; pointer-events: none; }
+        .hero h1 { font-size: 56px; font-weight: 800; background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
+        .hero p { font-size: 18px; color: #94a3b8; max-width: 600px; line-height: 1.6; margin-bottom: 32px; }
+        .btn-group { display: flex; gap: 16px; pointer-events: auto; }
+        .btn { padding: 14px 28px; border-radius: 9999px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+        .btn-primary { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; border: none; box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(56, 189, 248, 0.6); }
+        .btn-secondary { background: rgba(255,255,255,0.08); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <canvas id="canvas-bg"></canvas>
+    
+    <div class="hero">
+        <h1>Antigravity Experience</h1>
+        <p>Float effortlessly through the digital universe. Pure GPU-accelerated geometric particle physics with interactive mouse repulsion.</p>
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="togglePattern()">Toggle Pattern</button>
+            <button class="btn btn-secondary" onclick="toggleGravity()">Invert Gravity</button>
+        </div>
+    </div>
+
+    <script src="../scripts/antigravity.js"></script>
+    <script>
+        const anim = new AntigravityAnimation('canvas-bg', {
+            bgColor: '#0b0f19',
+            colors: ['#38bdf8', '#818cf8', '#c084fc', '#f43f5e', '#34d399'],
+            particleCount: 65,
+            gravity: -0.06,
+            shape: 'mixed'
+        });
+
+        let pattern = false;
+        function togglePattern() {
+            pattern = !pattern;
+            anim.setOptions({ usePattern: pattern });
+        }
+
+        let grav = -0.06;
+        function toggleGravity() {
+            grav = -grav;
+            anim.setOptions({ gravity: grav });
+        }
+    </script>
+</body>
+</html>
