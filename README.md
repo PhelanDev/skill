@@ -1,6 +1,6 @@
 # Antigravity Skills Collection (Web Suite Prioritized)
 
-Full collection of **466** Antigravity skills plus shared `.shared` DNA references, structured with `<skill-name>/SKILL.md` at the repository root and prioritizing the **125 Web Development skills**.
+Full collection of **469** Antigravity skills plus shared `.shared` DNA references, structured with `<skill-name>/SKILL.md` at the repository root and prioritizing the **125 Web Development skills**.
 
 ## Priority Web Skills Suite
 
@@ -32,10 +32,10 @@ git sparse-checkout set .shared 3d-web-experience a11y-debugging agent-backend-p
 | Source / Group | Count |
 | --- | --- |
 | Priority Web Skills | 125 |
-| Other Domain, AI, Mobile, Systems, Built-in & Plugin Skills | 322 |
-| **Total Unique Skills** | **466** |
+| Other Domain, AI, Mobile, Systems, Built-in & Plugin Skills | 344 |
+| **Total Unique Skills** | **469** |
 
 Source breakdown on origin machine:
-- Core `.gemini/config/skills`: 366
+- Core `.gemini/config/skills`: 369
 - Built-in `.gemini/antigravity/builtin/skills`: 16
 - Plugin skills `.gemini/config/plugins/*/skills`: 65
